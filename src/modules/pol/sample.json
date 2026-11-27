@@ -1,0 +1,938 @@
+{
+  "meta": {
+    "title": "Policy Atlas",
+    "org": "Example Organisation",
+    "preparedBy": "Governance, risk and compliance",
+    "updated": "2026-11-26",
+    "revision": 1,
+    "note": "Illustrative example register."
+  },
+  "schemaVersion": 1,
+  "records": [
+    {
+      "id": "OWN-001",
+      "kind": "owner",
+      "name": "Dana Whitfield",
+      "role": "Chief information security officer",
+      "team": "Security",
+      "email": "dana.whitfield@example.org"
+    },
+    {
+      "id": "OWN-002",
+      "kind": "owner",
+      "name": "Marcus Lee",
+      "role": "Compliance manager",
+      "team": "Governance, risk and compliance",
+      "email": "marcus.lee@example.org"
+    },
+    {
+      "id": "OWN-003",
+      "kind": "owner",
+      "name": "Priya Natarajan",
+      "role": "IT operations lead",
+      "team": "IT operations",
+      "email": "priya.natarajan@example.org"
+    },
+    {
+      "id": "OWN-004",
+      "kind": "owner",
+      "name": "Sam Ortega",
+      "role": "Privacy officer",
+      "team": "Legal",
+      "email": "sam.ortega@example.org"
+    },
+    {
+      "id": "OWN-005",
+      "kind": "owner",
+      "name": "Jordan Blake",
+      "role": "Identity engineer",
+      "team": "Security",
+      "email": "jordan.blake@example.org"
+    },
+    {
+      "id": "OWN-006",
+      "kind": "owner",
+      "name": "Elena Ruiz",
+      "role": "HR director",
+      "team": "People",
+      "email": "elena.ruiz@example.org"
+    },
+    {
+      "id": "SYS-001",
+      "kind": "system",
+      "name": "Identity provider (SSO)",
+      "type": "SaaS",
+      "owner": "OWN-005",
+      "summary": "Single sign-on and MFA for the workforce and the cardholder data environment."
+    },
+    {
+      "id": "SYS-002",
+      "kind": "system",
+      "name": "Cardholder data environment",
+      "type": "On premises",
+      "owner": "OWN-003",
+      "summary": "Payment processing servers and the database that stores card numbers."
+    },
+    {
+      "id": "SYS-003",
+      "kind": "system",
+      "name": "Patient records platform",
+      "type": "Cloud",
+      "owner": "OWN-003",
+      "summary": "Electronic health records and the patient portal."
+    },
+    {
+      "id": "SYS-004",
+      "kind": "system",
+      "name": "SIEM",
+      "type": "SaaS",
+      "owner": "OWN-001",
+      "summary": "Central log collection, correlation and alerting."
+    },
+    {
+      "id": "SYS-005",
+      "kind": "system",
+      "name": "Endpoint fleet",
+      "type": "Endpoint fleet",
+      "owner": "OWN-003",
+      "summary": "Managed laptops and desktops."
+    },
+    {
+      "id": "SYS-006",
+      "kind": "system",
+      "name": "HR system",
+      "type": "SaaS",
+      "owner": "OWN-006",
+      "summary": "Employee records, onboarding and leavers."
+    },
+    {
+      "id": "OBL-001",
+      "kind": "obligation",
+      "name": "Render the primary account number unreadable anywhere it is stored",
+      "framework": "PCI DSS 4.0.1",
+      "reference": "3.5.1",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": "Strong cryptography, truncation, tokenisation or one-way hashes."
+    },
+    {
+      "id": "OBL-002",
+      "kind": "obligation",
+      "name": "Passwords meet minimum length and complexity",
+      "framework": "PCI DSS 4.0.1",
+      "reference": "8.3.6",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": "At least 12 characters, with numbers and letters."
+    },
+    {
+      "id": "OBL-003",
+      "kind": "obligation",
+      "name": "MFA for all access into the cardholder data environment",
+      "framework": "PCI DSS 4.0.1",
+      "reference": "8.4.2",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-004",
+      "kind": "obligation",
+      "name": "Review security events and critical system logs at least once daily",
+      "framework": "PCI DSS 4.0.1",
+      "reference": "10.4.1",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-005",
+      "kind": "obligation",
+      "name": "Internal vulnerability scans at least once every three months",
+      "framework": "PCI DSS 4.0.1",
+      "reference": "11.3.1",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-006",
+      "kind": "obligation",
+      "name": "An incident response plan exists and is ready to be activated",
+      "framework": "PCI DSS 4.0.1",
+      "reference": "12.10.1",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-022",
+      "kind": "obligation",
+      "name": "Designated entity: executive responsibility for PCI DSS compliance",
+      "framework": "PCI DSS 4.0.1",
+      "reference": "A3.1.1",
+      "owner": "OWN-002",
+      "applicable": false,
+      "justification": "The acquirer has not designated the organisation under Appendix A3.",
+      "summary": ""
+    },
+    {
+      "id": "OBL-007",
+      "kind": "obligation",
+      "name": "Risk analysis",
+      "framework": "HIPAA Security Rule",
+      "reference": "164.308(a)(1)(ii)(A)",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": "An accurate and thorough assessment of risks to ePHI."
+    },
+    {
+      "id": "OBL-008",
+      "kind": "obligation",
+      "name": "Encryption and decryption (addressable)",
+      "framework": "HIPAA Security Rule",
+      "reference": "164.312(a)(2)(iv)",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-009",
+      "kind": "obligation",
+      "name": "Audit controls",
+      "framework": "HIPAA Security Rule",
+      "reference": "164.312(b)",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-010",
+      "kind": "obligation",
+      "name": "Password management (addressable)",
+      "framework": "HIPAA Security Rule",
+      "reference": "164.308(a)(5)(ii)(D)",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-011",
+      "kind": "obligation",
+      "name": "User password management",
+      "framework": "HITRUST CSF",
+      "reference": "01.d",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-012",
+      "kind": "obligation",
+      "name": "User identification and authentication",
+      "framework": "HITRUST CSF",
+      "reference": "01.q",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-013",
+      "kind": "obligation",
+      "name": "Audit logging",
+      "framework": "HITRUST CSF",
+      "reference": "09.aa",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-014",
+      "kind": "obligation",
+      "name": "Reporting information security events",
+      "framework": "HITRUST CSF",
+      "reference": "11.a",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-015",
+      "kind": "obligation",
+      "name": "Performing risk assessments",
+      "framework": "HITRUST CSF",
+      "reference": "03.b",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-016",
+      "kind": "obligation",
+      "name": "Logical access security over protected information assets",
+      "framework": "SOC 2",
+      "reference": "CC6.1",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-017",
+      "kind": "obligation",
+      "name": "Monitor system components for anomalies",
+      "framework": "SOC 2",
+      "reference": "CC7.2",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-018",
+      "kind": "obligation",
+      "name": "Respond to identified security incidents",
+      "framework": "SOC 2",
+      "reference": "CC7.4",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-019",
+      "kind": "obligation",
+      "name": "Identify and analyse risk to the achievement of objectives",
+      "framework": "SOC 2",
+      "reference": "CC3.2",
+      "owner": "OWN-002",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-020",
+      "kind": "obligation",
+      "name": "Security of processing",
+      "framework": "GDPR",
+      "reference": "Art. 32",
+      "owner": "OWN-004",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "OBL-021",
+      "kind": "obligation",
+      "name": "Notify the supervisory authority of a personal data breach within 72 hours",
+      "framework": "GDPR",
+      "reference": "Art. 33",
+      "owner": "OWN-004",
+      "applicable": true,
+      "justification": "",
+      "summary": ""
+    },
+    {
+      "id": "POL-001",
+      "kind": "policy",
+      "name": "Information Security Policy",
+      "version": "4.2",
+      "status": "Approved",
+      "owner": "OWN-001",
+      "approver": "OWN-001",
+      "approved": "2026-03-10",
+      "reviewed": "2026-03-10",
+      "reviewMonths": 12,
+      "obligations": [
+        "OBL-016",
+        "OBL-020"
+      ],
+      "summary": "The organisation's commitment to protect information, and the frame every other policy sits in."
+    },
+    {
+      "id": "POL-002",
+      "kind": "policy",
+      "name": "Access Control Policy",
+      "version": "3.0",
+      "status": "Approved",
+      "owner": "OWN-005",
+      "approver": "OWN-001",
+      "approved": "2025-06-01",
+      "reviewed": "2025-06-01",
+      "reviewMonths": 12,
+      "obligations": [
+        "OBL-002",
+        "OBL-003",
+        "OBL-010",
+        "OBL-011",
+        "OBL-012",
+        "OBL-016"
+      ],
+      "summary": "Who may reach what, and how they prove who they are."
+    },
+    {
+      "id": "POL-003",
+      "kind": "policy",
+      "name": "Cryptography Policy",
+      "version": "2.1",
+      "status": "Approved",
+      "owner": "OWN-001",
+      "approver": "OWN-001",
+      "approved": "2026-08-14",
+      "reviewed": "2026-08-14",
+      "reviewMonths": 12,
+      "obligations": [
+        "OBL-001",
+        "OBL-008",
+        "OBL-020"
+      ],
+      "summary": "Approved algorithms, key lengths and key custody."
+    },
+    {
+      "id": "POL-004",
+      "kind": "policy",
+      "name": "Logging and Monitoring Policy",
+      "version": "1.4",
+      "status": "Approved",
+      "owner": "OWN-003",
+      "approver": "OWN-001",
+      "approved": "2026-01-20",
+      "reviewed": "2026-01-20",
+      "reviewMonths": 12,
+      "obligations": [
+        "OBL-004",
+        "OBL-009",
+        "OBL-013",
+        "OBL-017"
+      ],
+      "summary": "What is logged, for how long, and who reviews it."
+    },
+    {
+      "id": "POL-005",
+      "kind": "policy",
+      "name": "Incident Response Policy",
+      "version": "2.0",
+      "status": "Approved",
+      "owner": "OWN-001",
+      "approver": "OWN-001",
+      "approved": "2026-10-02",
+      "reviewed": "2026-10-02",
+      "reviewMonths": 12,
+      "obligations": [
+        "OBL-006",
+        "OBL-014",
+        "OBL-018"
+      ],
+      "summary": "How a security incident is reported, handled and closed."
+    },
+    {
+      "id": "POL-006",
+      "kind": "policy",
+      "name": "Risk Management Policy",
+      "version": "1.0",
+      "status": "Draft",
+      "owner": "OWN-002",
+      "approver": "",
+      "approved": "",
+      "reviewed": "",
+      "reviewMonths": 12,
+      "obligations": [
+        "OBL-007",
+        "OBL-015",
+        "OBL-019"
+      ],
+      "summary": "How risk is identified, assessed and treated. Awaiting approval."
+    },
+    {
+      "id": "POL-007",
+      "kind": "policy",
+      "name": "Acceptable Use Policy",
+      "version": "1.1",
+      "status": "Approved",
+      "owner": "OWN-006",
+      "approver": "OWN-001",
+      "approved": "2026-02-01",
+      "reviewed": "2026-02-01",
+      "reviewMonths": 12,
+      "obligations": [],
+      "summary": "What staff may and may not do with company systems."
+    },
+    {
+      "id": "STD-001",
+      "kind": "standard",
+      "name": "Password Standard",
+      "type": "Standard",
+      "owner": "OWN-005",
+      "reviewed": "2026-04-01",
+      "reviewMonths": 12,
+      "policies": [
+        "POL-002"
+      ],
+      "summary": "Length, complexity, history and lockout settings."
+    },
+    {
+      "id": "STD-002",
+      "kind": "standard",
+      "name": "Multi-Factor Authentication Standard",
+      "type": "Standard",
+      "owner": "OWN-005",
+      "reviewed": "2026-04-01",
+      "reviewMonths": 12,
+      "policies": [
+        "POL-002"
+      ],
+      "summary": "Where MFA is required and which factors count."
+    },
+    {
+      "id": "STD-003",
+      "kind": "standard",
+      "name": "Key Management Procedure",
+      "type": "Procedure",
+      "owner": "OWN-003",
+      "reviewed": "2026-08-14",
+      "reviewMonths": 12,
+      "policies": [
+        "POL-003"
+      ],
+      "summary": "Generating, storing, rotating and retiring keys."
+    },
+    {
+      "id": "STD-004",
+      "kind": "standard",
+      "name": "Vulnerability Management Standard",
+      "type": "Standard",
+      "owner": "OWN-003",
+      "reviewed": "2025-09-01",
+      "reviewMonths": 12,
+      "policies": [
+        "POL-001"
+      ],
+      "summary": "Scan cadence, severity ratings and fix windows."
+    },
+    {
+      "id": "STD-005",
+      "kind": "standard",
+      "name": "Daily Log Review Procedure",
+      "type": "Procedure",
+      "owner": "OWN-003",
+      "reviewed": "2026-01-20",
+      "reviewMonths": 12,
+      "policies": [
+        "POL-004"
+      ],
+      "summary": "The daily review of SIEM alerts and critical system logs."
+    },
+    {
+      "id": "STD-006",
+      "kind": "standard",
+      "name": "Incident Response Plan",
+      "type": "Procedure",
+      "owner": "OWN-001",
+      "reviewed": "2026-10-02",
+      "reviewMonths": 12,
+      "policies": [
+        "POL-005"
+      ],
+      "summary": "Roles, escalation, containment and notification steps."
+    },
+    {
+      "id": "STD-007",
+      "kind": "standard",
+      "name": "Risk Assessment Procedure",
+      "type": "Procedure",
+      "owner": "OWN-002",
+      "reviewed": "",
+      "reviewMonths": 12,
+      "policies": [
+        "POL-006"
+      ],
+      "summary": "Method, scales and the annual cycle."
+    },
+    {
+      "id": "STD-008",
+      "kind": "standard",
+      "name": "Clean Desk Guideline",
+      "type": "Guideline",
+      "owner": "",
+      "reviewed": "",
+      "reviewMonths": 12,
+      "policies": [],
+      "summary": "Clear desks and locked screens when away."
+    },
+    {
+      "id": "CTL-001",
+      "kind": "control",
+      "name": "Password length and complexity enforced at the identity provider",
+      "type": "Preventive",
+      "nature": "Automated",
+      "frequency": "Continuous",
+      "owner": "OWN-005",
+      "gregRule": "GREG-IDP-004",
+      "standards": [
+        "STD-001"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-002",
+        "OBL-010",
+        "OBL-011"
+      ],
+      "systems": [
+        "SYS-001"
+      ],
+      "summary": "Tenant password policy: 14 characters minimum, breached-password check, lockout after 10 tries."
+    },
+    {
+      "id": "CTL-002",
+      "kind": "control",
+      "name": "MFA required for all CDE and remote access",
+      "type": "Preventive",
+      "nature": "Automated",
+      "frequency": "Continuous",
+      "owner": "OWN-005",
+      "gregRule": "GREG-IDP-011",
+      "standards": [
+        "STD-002"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-003",
+        "OBL-012",
+        "OBL-016"
+      ],
+      "systems": [
+        "SYS-001",
+        "SYS-002"
+      ],
+      "summary": "Conditional access requires phishing-resistant MFA for the CDE and every remote session."
+    },
+    {
+      "id": "CTL-003",
+      "kind": "control",
+      "name": "Stored card and patient data encrypted with AES-256",
+      "type": "Preventive",
+      "nature": "Automated",
+      "frequency": "Quarterly",
+      "owner": "OWN-003",
+      "gregRule": "",
+      "standards": [
+        "STD-003"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-001",
+        "OBL-008",
+        "OBL-020"
+      ],
+      "systems": [
+        "SYS-002",
+        "SYS-003"
+      ],
+      "summary": "Database and volume encryption; keys held in an HSM."
+    },
+    {
+      "id": "CTL-004",
+      "kind": "control",
+      "name": "Encryption keys rotated every year",
+      "type": "Preventive",
+      "nature": "Manual",
+      "frequency": "Annual",
+      "owner": "OWN-003",
+      "gregRule": "",
+      "standards": [
+        "STD-003"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-001"
+      ],
+      "systems": [
+        "SYS-002"
+      ],
+      "summary": "Data encryption keys are rotated at the end of each crypto-period."
+    },
+    {
+      "id": "CTL-005",
+      "kind": "control",
+      "name": "Internal vulnerability scans every quarter",
+      "type": "Detective",
+      "nature": "Automated",
+      "frequency": "Quarterly",
+      "owner": "OWN-003",
+      "gregRule": "",
+      "standards": [
+        "STD-004"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-005"
+      ],
+      "systems": [
+        "SYS-002",
+        "SYS-003",
+        "SYS-005"
+      ],
+      "summary": "Authenticated scans of every internal segment; high findings rescanned after fixing."
+    },
+    {
+      "id": "CTL-006",
+      "kind": "control",
+      "name": "Daily review of SIEM alerts and critical logs",
+      "type": "Detective",
+      "nature": "Hybrid",
+      "frequency": "Daily",
+      "owner": "OWN-003",
+      "gregRule": "",
+      "standards": [
+        "STD-005"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-004",
+        "OBL-009",
+        "OBL-013",
+        "OBL-017"
+      ],
+      "systems": [
+        "SYS-004",
+        "SYS-002",
+        "SYS-003"
+      ],
+      "summary": "An analyst works the overnight queue each morning and signs the review ticket."
+    },
+    {
+      "id": "CTL-007",
+      "kind": "control",
+      "name": "Incident response plan exercised every year",
+      "type": "Corrective",
+      "nature": "Manual",
+      "frequency": "Annual",
+      "owner": "OWN-001",
+      "gregRule": "",
+      "standards": [
+        "STD-006"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-006",
+        "OBL-014",
+        "OBL-018"
+      ],
+      "systems": [],
+      "summary": "A tabletop exercise against the plan, with lessons fed back into it."
+    },
+    {
+      "id": "CTL-008",
+      "kind": "control",
+      "name": "Annual enterprise risk assessment",
+      "type": "Detective",
+      "nature": "Manual",
+      "frequency": "Annual",
+      "owner": "OWN-002",
+      "gregRule": "",
+      "standards": [
+        "STD-007"
+      ],
+      "policies": [
+        "POL-006"
+      ],
+      "obligations": [
+        "OBL-007",
+        "OBL-015",
+        "OBL-019"
+      ],
+      "systems": [
+        "SYS-002",
+        "SYS-003"
+      ],
+      "summary": "Assets, threats and controls scored; the risk register updated and signed off."
+    },
+    {
+      "id": "CTL-009",
+      "kind": "control",
+      "name": "Security event reporting channel monitored",
+      "type": "Detective",
+      "nature": "Manual",
+      "frequency": "Continuous",
+      "owner": "OWN-001",
+      "gregRule": "",
+      "standards": [
+        "STD-006"
+      ],
+      "policies": [],
+      "obligations": [
+        "OBL-014"
+      ],
+      "systems": [
+        "SYS-004"
+      ],
+      "summary": "The report-a-concern mailbox and hotline are watched around the clock."
+    },
+    {
+      "id": "CTL-010",
+      "kind": "control",
+      "name": "Screens lock after 15 minutes idle",
+      "type": "Preventive",
+      "nature": "Automated",
+      "frequency": "Continuous",
+      "owner": "OWN-003",
+      "gregRule": "GREG-EP-002",
+      "standards": [],
+      "policies": [],
+      "obligations": [],
+      "systems": [
+        "SYS-005"
+      ],
+      "summary": "Device configuration profile on every managed endpoint."
+    },
+    {
+      "id": "EVD-001",
+      "kind": "evidence",
+      "name": "Identity provider password policy export",
+      "control": "CTL-001",
+      "collected": "2026-11-20",
+      "result": "Effective",
+      "validDays": null,
+      "source": "Greg export",
+      "ref": "GREG-RUN-8812",
+      "summary": ""
+    },
+    {
+      "id": "EVD-002",
+      "kind": "evidence",
+      "name": "Conditional access policy report",
+      "control": "CTL-002",
+      "collected": "2026-11-01",
+      "result": "Effective",
+      "validDays": null,
+      "source": "Greg export",
+      "ref": "GREG-RUN-8610",
+      "summary": ""
+    },
+    {
+      "id": "EVD-003",
+      "kind": "evidence",
+      "name": "Encryption configuration review, Q4",
+      "control": "CTL-003",
+      "collected": "2026-10-15",
+      "result": "Effective",
+      "validDays": null,
+      "source": "System report",
+      "ref": "GRC-1442",
+      "summary": ""
+    },
+    {
+      "id": "EVD-004",
+      "kind": "evidence",
+      "name": "Key rotation register review",
+      "control": "CTL-004",
+      "collected": "2026-10-01",
+      "result": "Ineffective",
+      "validDays": null,
+      "source": "Auditor sample",
+      "ref": "GRC-1408",
+      "summary": "Two data encryption keys are past their crypto-period."
+    },
+    {
+      "id": "EVD-005",
+      "kind": "evidence",
+      "name": "Q3 internal scan report",
+      "control": "CTL-005",
+      "collected": "2026-07-10",
+      "result": "Effective",
+      "validDays": null,
+      "source": "System report",
+      "ref": "VULN-2026-Q3",
+      "summary": ""
+    },
+    {
+      "id": "EVD-006",
+      "kind": "evidence",
+      "name": "Q2 internal scan report",
+      "control": "CTL-005",
+      "collected": "2026-04-08",
+      "result": "Effective",
+      "validDays": null,
+      "source": "System report",
+      "ref": "VULN-2026-Q2",
+      "summary": ""
+    },
+    {
+      "id": "EVD-007",
+      "kind": "evidence",
+      "name": "Daily review tickets, October",
+      "control": "CTL-006",
+      "collected": "2026-11-25",
+      "result": "Exceptions",
+      "validDays": 35,
+      "source": "Ticket",
+      "ref": "SOC-REV-2026-10",
+      "summary": "Two of 31 daily reviews were not signed."
+    },
+    {
+      "id": "EVD-008",
+      "kind": "evidence",
+      "name": "Tabletop exercise report",
+      "control": "CTL-007",
+      "collected": "2026-03-18",
+      "result": "Effective",
+      "validDays": null,
+      "source": "Attestation",
+      "ref": "IR-TT-2026",
+      "summary": ""
+    },
+    {
+      "id": "EVD-009",
+      "kind": "evidence",
+      "name": "Risk assessment sign-off",
+      "control": "CTL-008",
+      "collected": "2026-05-12",
+      "result": "Effective",
+      "validDays": null,
+      "source": "Attestation",
+      "ref": "RISK-2026",
+      "summary": ""
+    },
+    {
+      "id": "EVD-010",
+      "kind": "evidence",
+      "name": "Endpoint screen lock compliance",
+      "control": "CTL-010",
+      "collected": "2026-11-24",
+      "result": "Effective",
+      "validDays": null,
+      "source": "Greg export",
+      "ref": "GREG-RUN-8840",
+      "summary": ""
+    }
+  ],
+  "windows": {
+    "Continuous": 31,
+    "Daily": 3,
+    "Weekly": 10,
+    "Monthly": 35,
+    "Quarterly": 100,
+    "Semi-annual": 190,
+    "Annual": 380
+  },
+  "reviewMonths": 12,
+  "frameworks": [],
+  "updatedAt": "",
+  "sample": true,
+  "acceptances": []
+}
