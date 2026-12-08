@@ -2,6 +2,7 @@
 // findings, the blast radius and owners.
 import { Fragment, type ReactNode } from 'react';
 import { StringMap } from './Map';
+import { ExceptionsSheet, LifecycleSheet } from './Lifecycle';
 import { AccLine, Btn, EvTag, Go, Left, Lnk, ObTag, Owner, Page, Progress, Rec, Recs, RevTag, SevTag, SHEET_NO, SortTable, Tab, Tone, useAA, type Any, type Col } from './ui';
 
 const s = (v: Any) => String(v ?? '').toLowerCase();
@@ -151,7 +152,7 @@ export function ReviewsSheet() {
     </Page>);
 }
 
-/** Sheet 08: every finding, by area, with risk acceptance */
+/** Sheet 10: every finding, by area, with risk acceptance */
 export function FindingsSheet() {
   const { A, st, print } = useAA();
   const all = A.findings(), q = s(st.q), inFw = st.fw ? new Set(A.fwSet(st.fw)) : null;
@@ -160,7 +161,7 @@ export function FindingsSheet() {
   const n = (sev: string) => all.filter((f: Any) => f.sev === sev && !f.accLive).length;
   return (
     <Page n={SHEET_NO.findings} title="Findings" wide lede={<>{A.plural(all.filter((f: Any) => !f.accLive).length, 'open finding')}: {n('High')} high, {n('Medium')} medium, {n('Low')} low; {all.filter((f: Any) => f.accLive).length} accepted. Orphans are a policy with no obligation, a standard under no policy and a control tied to nothing.</>}>
-      {cats.map((c, i) => <div key={c} className="fig"><Tab n={'8.' + (i + 1)} title={A.CAT_NAME[c]} />
+      {cats.map((c, i) => <div key={c} className="fig"><Tab n={SHEET_NO.findings.replace(/^0/, '') + '.' + (i + 1)} title={A.CAT_NAME[c]} />
         {F.filter((f: Any) => f.cat === c).map((f: Any) => <div key={f.key} className={'fnd' + (f.accLive ? ' acc' : '')} data-key={f.key}>
           <div className="fhd"><SevTag s={f.sev} /> <b>{f.title}</b> <span className="mono-muted">{f.ref}</span></div>
           <div><Lnk id={f.id} text={A.obj(f.id)?.kind === 'obligation' ? (A.obj(f.id).framework + ' ' + A.obj(f.id).reference + ' ' + A.label(f.id)) : A.label(f.id)} /> <span className="mono-muted">{f.id}</span>. {f.detail}</div>
@@ -170,7 +171,7 @@ export function FindingsSheet() {
     </Page>);
 }
 
-/** Sheet 09: what a change to one record reaches */
+/** Sheet 11: what a change to one record reaches */
 export function BlastSheet() {
   const { A, st, redraw, print } = useAA();
   const pickable = A.DB.records.filter((r: Any) => r.kind !== 'evidence');
@@ -184,37 +185,38 @@ export function BlastSheet() {
   return (
     <Page n={SHEET_NO.blast} title="Blast radius" wide lede="Pick a record to see what a change to it reaches: what it answers to, what rests on it, every obligation those touch and who should hear about it before it changes.">
       {print ? null : <div className="mapbar bar"><label className="fl inl"><span>Record</span><select id="pbpick" value={id} onChange={e => { st.blast = e.target.value; redraw(); }}>
-        {A.kinds.filter((k: string) => k !== 'evidence').map((k: string) => <optgroup key={k} label={A.labels[k]}>{A.recs(k).map((r: Any) => <option key={r.id} value={r.id}>{r.id} · {A.trunc(r.kind === 'obligation' ? r.reference + ' ' + r.name : r.name, 60)}</option>)}</optgroup>)}</select></label></div>}
+        {A.kinds.filter((k: string) => k !== 'evidence' && k !== 'version').map((k: string) => <optgroup key={k} label={A.labels[k]}>{A.recs(k).map((r: Any) => <option key={r.id} value={r.id}>{r.id} · {A.trunc(r.kind === 'obligation' ? r.reference + ' ' + r.name : r.name, 60)}</option>)}</optgroup>)}</select></label></div>}
       <div className="asum"><b>{b.r.kind === 'owner' ? b.owned.length : set.size - 1}</b><div><p><Lnk id={b.r.id} text={b.r.name} /> <span className="mono-muted">{A.singular[b.r.kind]} · {b.r.id}</span></p>
         <p className="mono-muted">{b.r.kind === 'owner' ? 'records this person owns or approved.' : <>records reached · {A.plural(b.atStake.length, 'applicable obligation')} across {A.plural(fws.length, 'framework')} · {A.plural(b.systems.length, 'system')} · {A.plural(b.owners.length, 'person', 'people')} to tell · {A.plural(b.findings.length, 'open finding')}</>}</p></div></div>
       {b.r.kind === 'owner' ? <div className="bgrid">{A.kinds.filter((k: string) => k !== 'owner').map((k: string) => by(b.owned, k).length ? <Box key={k} title={A.labels[k]}><Recs ids={by(b.owned, k)} /></Box> : null)}</div> : <>
-        <div className="fig"><Tab n="9.1" title="The chain" cap="The map, cut down to what this record reaches." /><div className="ndwrap"><StringMap only={set} hi={b.r.id} caption={'FIG. 9.1 · BLAST RADIUS · ' + b.r.id + ' ' + String(b.r.name).toUpperCase()} /></div></div>
+        <div className="fig"><Tab n="11.1" title="The chain" cap="The map, cut down to what this record reaches." /><div className="ndwrap"><StringMap only={set} hi={b.r.id} caption={'FIG. 11.1 · BLAST RADIUS · ' + b.r.id + ' ' + String(b.r.name).toUpperCase()} /></div></div>
         <div className="bgrid">
           <Box title="It answers to">{b.up.length ? A.kinds.map((k: string) => by(b.up, k).length ? <p key={k}><span className="mono-muted">{A.labels[k]}</span><br /><Recs ids={by(b.up, k)} /></p> : null) : <p className="mono-muted">Nothing above it.</p>}</Box>
           <Box title="Rests on it">{b.down.length ? A.kinds.map((k: string) => by(b.down, k).length ? <p key={k}><span className="mono-muted">{A.labels[k]}</span><br /><Recs ids={by(b.down, k)} /></p> : null) : <p className="mono-muted">Nothing below it.</p>}</Box>
           <Box title="Obligations at stake">{fws.length ? fws.map(f => <p key={f}><span className="mono-muted">{f}</span><br /><Recs ids={b.atStake.filter((o: Any) => o.framework === f).map((o: Any) => o.id)} refs /></p>) : <p className="mono-muted">None.</p>}</Box>
+          {b.exceptions.length ? <Box title="Exceptions in force"><Recs ids={b.exceptions.map((x: Any) => x.id)} /></Box> : null}
           <Box title="People to tell">{b.owners.length ? <Recs ids={b.owners.map((o: Any) => o.id)} /> : <p className="bad">No owners named.</p>}</Box>
         </div></>}
-      {b.findings.length ? <div className="fig"><Tab n="9.2" title="Open findings in reach" />{b.findings.map((f: Any) => <div key={f.key} className="frow"><SevTag s={f.sev} /> <Lnk id={f.id} text={f.title} /> <span className="mono-muted">{A.label(f.id)}</span></div>)}</div> : null}
+      {b.findings.length ? <div className="fig"><Tab n="11.2" title="Open findings in reach" />{b.findings.map((f: Any) => <div key={f.key} className="frow"><SevTag s={f.sev} /> <Lnk id={f.id} text={f.title} /> <span className="mono-muted">{A.label(f.id)}</span></div>)}</div> : null}
     </Page>);
 }
 
-/** Sheet 10: who owns what */
+/** Sheet 12: who owns what */
 export function OwnersSheet() {
   const { A } = useAA();
   const F = A.activeFindings(), owned = (o: string, k: string) => A.recs(k).filter((r: Any) => r.owner === o).length;
   const less = A.DB.records.filter((r: Any) => r.kind !== 'owner' && r.kind !== 'evidence' && (!r.owner || !A.obj(r.owner)) && !(r.kind === 'obligation' && !r.applicable) && !(r.kind === 'policy' && r.status === 'Retired'));
   return (
     <Page n={SHEET_NO.owners} title="Owners" wide lede="What each person is accountable for, and the open findings on it. Owners are shared with the other atlases as people.">
-      <div className="fig"><Tab n="10.1" title="Accountability" />
+      <div className="fig"><Tab n="12.1" title="Accountability" />
         <SortTable k="own" rows={A.visible('owner')} rowAttrs={r => ({ id: r.id })} def={{ k: 'f', d: -1 }} cols={[
           ['name', 'Owner', '', r => s(r.name), r => <><Lnk id={r.id} text={r.name} /><br /><span className="mono-muted">{[r.role, r.team].filter(Boolean).join(' · ')}</span></>],
           ...(['obligation', 'policy', 'standard', 'control', 'system'].map(k => [k, A.labels[k], 'r', (r: Any) => owned(r.id, k), (r: Any) => owned(r.id, k) || <span className="mono-muted">0</span>] as Col)),
           ['ap', 'Approves', 'r', r => A.recs('policy').filter((p: Any) => p.approver === r.id).length, r => A.recs('policy').filter((p: Any) => p.approver === r.id).length || <span className="mono-muted">0</span>],
           ['f', 'Open findings', 'r', r => F.filter((f: Any) => A.obj(f.id)?.owner === r.id).length, r => { const n = F.filter((f: Any) => A.obj(f.id)?.owner === r.id); return n.length ? <span className={n.some((f: Any) => f.sev === 'High') ? 'bad' : ''}>{n.length}</span> : <span className="mono-muted">0</span>; }]]} /></div>
-      <div className="fig"><Tab n="10.2" title="Records with no owner" cap="Applicable obligations, policies in force, standards, controls and systems with no one named." />
+      <div className="fig"><Tab n="12.2" title="Records with no owner" cap="Applicable obligations, policies in force, standards, controls and systems with no one named." />
         {less.length ? <table className="t"><tbody>{less.map((r: Any) => <tr key={r.id}><td className="nw mono-muted">{A.singular[r.kind]}</td><td><Rec id={r.id} /></td></tr>)}</tbody></table> : <p className="good">Every record has an owner.</p>}</div>
     </Page>);
 }
 
-export const analysisSheets = { coverage: CoverageSheet, crosswalk: CrosswalkSheet, evidence: EvidenceSheet, reviews: ReviewsSheet, findings: FindingsSheet, blast: BlastSheet, owners: OwnersSheet };
+export const analysisSheets = { coverage: CoverageSheet, crosswalk: CrosswalkSheet, evidence: EvidenceSheet, reviews: ReviewsSheet, lifecycle: LifecycleSheet, exceptions: ExceptionsSheet, findings: FindingsSheet, blast: BlastSheet, owners: OwnersSheet };

@@ -728,6 +728,9 @@
 #pol .ndg .nd-dev.stub .nscbar{fill:var(--muted)}
 #pol .ndg .stn2.cdec{fill:var(--g3);font-weight:600}
 
+/* standard text is 10px: headings and marks the browser would shrink (h5, h6, sub, sup, small) stay at it */
+#pol h5,#pol h6,#pol sub,#pol sup,#pol small{font-size:10px}
+
 /* The Policy Atlas's own rules, after the atlas family stylesheet (net/net.css). Edit here, then run node scripts/scope-css.mjs pol. */
 
 #pol .tone{display:inline-block;border:1px solid var(--rule);padding:0 5px;font-size:10px;letter-spacing:.04em;white-space:nowrap;background:var(--sheet);color:var(--ink2);line-height:1.5}
@@ -811,3 +814,13 @@
 #pol[data-plate="night"] .pmap .nflag.f-warn{fill:var(--tL)}
 #pol .pmap .mlegend text{fill:var(--ink2)}
 #pol .report .pmap .pnode{cursor:default}
+/* Sheet 08: the lifecycle pipeline, one cell per stage */
+#pol .pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border:1px solid var(--rule);background:var(--sheet)}
+#pol .pst{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-right:1px solid var(--rule);position:relative}
+#pol .pst:last-child{border-right:0}
+#pol .pst b{font-size:18px;font-weight:600;color:var(--ink)}
+#pol .pst span{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#pol .pst.t-success{box-shadow:inset 0 3px 0 var(--g2)}
+#pol .pst.t-warning{box-shadow:inset 0 3px 0 var(--tL)}
+#pol .pst.t-danger{box-shadow:inset 0 3px 0 var(--warn)}
+#pol .pst.t-danger b{color:var(--warn)}

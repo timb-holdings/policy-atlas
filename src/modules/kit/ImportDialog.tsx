@@ -16,7 +16,7 @@ export function ImportDialog({ close, first, order }: { close(): void; /** the k
   const [name, setName] = useState(''), [err, setErr] = useState(''), [paste, setPaste] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const fields: [string, string][] = [['id', 'ID'], ...A.FIELDS[kind].map((f: Any) => [f[0], f[1]] as [string, string])];
-  const preview = useMemo(() => grid.length ? A.importPreview(kind, grid, mapping) : [], [grid, mapping, kind]);
+  const preview = useMemo(() => grid.length ? A.importPreview(kind, grid, mapping) : [], [A, grid, mapping, kind]);
   const valid = preview.filter((r: Any) => !r.errors.length), headers = grid[0] ?? [];
   const take = (text: string, fname: string) => {
     try {

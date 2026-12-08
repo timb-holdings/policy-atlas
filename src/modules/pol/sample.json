@@ -362,7 +362,13 @@
         "OBL-016",
         "OBL-020"
       ],
-      "summary": "The organisation's commitment to protect information, and the frame every other policy sits in."
+      "summary": "The organisation's commitment to protect information, and the frame every other policy sits in.",
+      "effective": "2026-04-01",
+      "published": "2026-03-20",
+      "attest": "Required",
+      "audience": 412,
+      "attested": 398,
+      "attestedOn": "2026-04-15"
     },
     {
       "id": "POL-002",
@@ -383,7 +389,12 @@
         "OBL-012",
         "OBL-016"
       ],
-      "summary": "Who may reach what, and how they prove who they are."
+      "summary": "Who may reach what, and how they prove who they are.",
+      "published": "2025-06-10",
+      "attest": "Required",
+      "audience": 412,
+      "attested": 301,
+      "attestedOn": "2025-06-30"
     },
     {
       "id": "POL-003",
@@ -420,7 +431,8 @@
         "OBL-013",
         "OBL-017"
       ],
-      "summary": "What is logged, for how long, and who reviews it."
+      "summary": "What is logged, for how long, and who reviews it.",
+      "published": "2026-01-25"
     },
     {
       "id": "POL-005",
@@ -438,14 +450,16 @@
         "OBL-014",
         "OBL-018"
       ],
-      "summary": "How a security incident is reported, handled and closed."
+      "summary": "How a security incident is reported, handled and closed.",
+      "effective": "2027-01-01",
+      "published": "2026-10-15"
     },
     {
       "id": "POL-006",
       "kind": "policy",
       "name": "Risk Management Policy",
       "version": "1.0",
-      "status": "Draft",
+      "status": "In review",
       "owner": "OWN-002",
       "approver": "",
       "approved": "",
@@ -470,7 +484,28 @@
       "reviewed": "2026-02-01",
       "reviewMonths": 12,
       "obligations": [],
-      "summary": "What staff may and may not do with company systems."
+      "summary": "What staff may and may not do with company systems.",
+      "published": "2026-02-03",
+      "attest": "Required",
+      "audience": 412,
+      "attested": 405,
+      "attestedOn": "2026-02-15"
+    },
+    {
+      "id": "POL-008",
+      "kind": "policy",
+      "name": "Remote Access Policy",
+      "version": "1.3",
+      "status": "Retired",
+      "owner": "OWN-005",
+      "approver": "OWN-001",
+      "approved": "2023-05-01",
+      "reviewed": "2025-05-01",
+      "reviewMonths": 12,
+      "supersededBy": "POL-002",
+      "retired": "2025-06-01",
+      "obligations": [],
+      "summary": "Folded into the Access Control Policy at version 3.0."
     },
     {
       "id": "STD-001",
@@ -919,6 +954,260 @@
       "source": "Greg export",
       "ref": "GREG-RUN-8840",
       "summary": ""
+    },
+    {
+      "id": "VER-001",
+      "name": "Rewritten for ISO/IEC 27001:2022",
+      "policy": "POL-001",
+      "version": "4.0",
+      "change": "Major",
+      "approver": "OWN-001",
+      "approved": "2024-03-05",
+      "effective": "2024-04-01",
+      "summary": "New structure following the 2022 Annex A themes.",
+      "kind": "version"
+    },
+    {
+      "id": "VER-002",
+      "name": "Annual review; AI use clause added",
+      "policy": "POL-001",
+      "version": "4.1",
+      "change": "Minor",
+      "approver": "OWN-001",
+      "approved": "2025-03-12",
+      "effective": "",
+      "summary": "",
+      "kind": "version"
+    },
+    {
+      "id": "VER-003",
+      "name": "Annual review; supplier security section",
+      "policy": "POL-001",
+      "version": "4.2",
+      "change": "Minor",
+      "approver": "OWN-001",
+      "approved": "2026-03-10",
+      "effective": "2026-04-01",
+      "summary": "Adds supplier onboarding and exit requirements.",
+      "kind": "version"
+    },
+    {
+      "id": "VER-004",
+      "name": "MFA for all remote and privileged access",
+      "policy": "POL-002",
+      "version": "3.0",
+      "change": "Major",
+      "approver": "OWN-001",
+      "approved": "2025-06-01",
+      "effective": "",
+      "summary": "Absorbs the Remote Access Policy, now retired.",
+      "kind": "version"
+    },
+    {
+      "id": "VER-005",
+      "name": "Key length table updated",
+      "policy": "POL-003",
+      "version": "2.1",
+      "change": "Editorial",
+      "approver": "OWN-001",
+      "approved": "2026-08-14",
+      "effective": "",
+      "summary": "",
+      "kind": "version"
+    },
+    {
+      "id": "VER-006",
+      "name": "Aligned to NIST SP 800-61 Rev. 3",
+      "policy": "POL-005",
+      "version": "2.0",
+      "change": "Major",
+      "approver": "OWN-001",
+      "approved": "2026-10-02",
+      "effective": "2027-01-01",
+      "summary": "Roles, phases and reporting rewritten.",
+      "kind": "version"
+    },
+    {
+      "id": "VER-007",
+      "name": "Log retention raised to 13 months",
+      "policy": "POL-004",
+      "version": "1.5",
+      "change": "Minor",
+      "approver": "OWN-001",
+      "approved": "2026-11-02",
+      "effective": "",
+      "summary": "",
+      "kind": "version"
+    },
+    {
+      "id": "EXC-001",
+      "name": "Legacy lab analyser without MFA",
+      "type": "Exception",
+      "status": "Approved",
+      "risk": "High",
+      "requester": "OWN-004",
+      "approver": "OWN-001",
+      "requested": "2026-04-20",
+      "approved": "2026-05-01",
+      "expires": "2026-11-30",
+      "reviewed": "",
+      "policies": [
+        "POL-002"
+      ],
+      "standards": [
+        "STD-002"
+      ],
+      "controls": [
+        "CTL-002"
+      ],
+      "systems": [
+        "SYS-003"
+      ],
+      "compensating": "Isolated network segment; access only through a jump host with MFA; weekly access review.",
+      "reason": "The analyser's vendor firmware cannot use single sign-on until the 2027 upgrade.",
+      "remediation": "Replace it with the v9 analyser, funded in the 2027 budget.",
+      "summary": "",
+      "kind": "exception"
+    },
+    {
+      "id": "EXC-002",
+      "name": "Quarterly scans skipped on clinical workstations",
+      "type": "Exception",
+      "status": "Approved",
+      "risk": "Medium",
+      "requester": "OWN-003",
+      "approver": "OWN-003",
+      "requested": "2026-08-20",
+      "approved": "2026-09-01",
+      "expires": "2027-12-31",
+      "reviewed": "",
+      "policies": [
+        "POL-001"
+      ],
+      "standards": [
+        "STD-004"
+      ],
+      "controls": [
+        "CTL-005"
+      ],
+      "systems": [
+        "SYS-005"
+      ],
+      "compensating": "Endpoint detection in block mode on every workstation.",
+      "reason": "Scans interrupt imaging devices during clinic hours.",
+      "remediation": "",
+      "summary": "",
+      "kind": "exception"
+    },
+    {
+      "id": "EXC-003",
+      "name": "Paper records kept in the Smith Street archive",
+      "type": "Waiver",
+      "status": "Approved",
+      "risk": "Low",
+      "requester": "OWN-006",
+      "approver": "OWN-001",
+      "requested": "2025-08-01",
+      "approved": "2025-08-15",
+      "expires": "",
+      "reviewed": "",
+      "policies": [
+        "POL-007"
+      ],
+      "standards": [
+        "STD-008"
+      ],
+      "controls": [],
+      "systems": [],
+      "compensating": "Locked room, badge access, quarterly walk-through.",
+      "reason": "Records the law requires on paper.",
+      "remediation": "",
+      "summary": "",
+      "kind": "exception"
+    },
+    {
+      "id": "EXC-004",
+      "name": "Shared kiosk account in reception",
+      "type": "Exception",
+      "status": "Requested",
+      "risk": "Medium",
+      "requester": "OWN-006",
+      "approver": "",
+      "requested": "2026-10-20",
+      "approved": "",
+      "expires": "2027-04-30",
+      "reviewed": "",
+      "policies": [
+        "POL-002"
+      ],
+      "standards": [
+        "STD-001"
+      ],
+      "controls": [
+        "CTL-001"
+      ],
+      "systems": [],
+      "compensating": "",
+      "reason": "Check-in kiosk used by several staff on one shift.",
+      "remediation": "Badge tap sign-in planned for spring.",
+      "summary": "",
+      "kind": "exception"
+    },
+    {
+      "id": "EXC-005",
+      "name": "Key rotation deferred for HSM migration",
+      "type": "Exception",
+      "status": "Approved",
+      "risk": "Critical",
+      "requester": "OWN-003",
+      "approver": "OWN-001",
+      "requested": "2026-10-25",
+      "approved": "2026-11-01",
+      "expires": "2027-02-28",
+      "reviewed": "",
+      "policies": [
+        "POL-003"
+      ],
+      "standards": [
+        "STD-003"
+      ],
+      "controls": [
+        "CTL-004"
+      ],
+      "systems": [
+        "SYS-002"
+      ],
+      "compensating": "",
+      "reason": "Rotating on the old HSM would have to be repeated weeks later.",
+      "remediation": "Rotate every key on the new HSM by Feb. 15, 2027.",
+      "summary": "",
+      "kind": "exception"
+    },
+    {
+      "id": "EXC-006",
+      "name": "Firewall rule review postponed",
+      "type": "Exception",
+      "status": "Closed",
+      "risk": "Low",
+      "requester": "OWN-003",
+      "approver": "OWN-001",
+      "requested": "2026-01-05",
+      "approved": "2026-01-10",
+      "expires": "2026-03-31",
+      "reviewed": "",
+      "policies": [
+        "POL-001"
+      ],
+      "standards": [],
+      "controls": [],
+      "systems": [
+        "SYS-002"
+      ],
+      "compensating": "Change tickets reviewed weekly.",
+      "reason": "Firewall replacement in Q1.",
+      "remediation": "Review on the new firewall.",
+      "summary": "Closed after the review on March 20.",
+      "kind": "exception"
     }
   ],
   "windows": {

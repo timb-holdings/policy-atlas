@@ -4,8 +4,8 @@ import { Lnk, useAA, type Any } from '../kit/ui';
 export * from '../kit/ui';
 
 /** sheet numbers: the map first, as every atlas opens on its map */
-export const SHEET_NO: Record<string, string> = { map: '01', overview: '02', register: '03', coverage: '04', crosswalk: '05', evidence: '06', reviews: '07', findings: '08', blast: '09', owners: '10', revisions: '11' };
-export const TAB_NAME: Record<string, string> = { coverage: 'Coverage', crosswalk: 'Crosswalk', evidence: 'Evidence', reviews: 'Reviews', findings: 'Findings', blast: 'Blast radius', owners: 'Owners' };
+export const SHEET_NO: Record<string, string> = { map: '01', overview: '02', register: '03', coverage: '04', crosswalk: '05', evidence: '06', reviews: '07', lifecycle: '08', exceptions: '09', findings: '10', blast: '11', owners: '12', revisions: '13' };
+export const TAB_NAME: Record<string, string> = { coverage: 'Coverage', crosswalk: 'Crosswalk', evidence: 'Evidence', reviews: 'Reviews', lifecycle: 'Lifecycle', exceptions: 'Exceptions', findings: 'Findings', blast: 'Blast radius', owners: 'Owners' };
 
 export function Page({ n, title, lede, wide, children }: { n: string; title: string; lede?: ReactNode; wide?: boolean; children: ReactNode }) {
   return <div className="page" style={wide ? { maxWidth: 'none' } : undefined}><div className="sheethd"><div className="sn">SHEET {n}</div><h1>{title}</h1>{lede ? <p>{lede}</p> : null}</div>{children}</div>;

@@ -2,6 +2,7 @@
 // the left; the policies that answer to them, the standards and procedures under those, the
 // controls that put them into effect and the systems the controls cover, left to right. Each
 // obligation shows its status and each control its evidence. A pick lights the whole chain.
+import { FitText } from '../kit/FitText';
 import { Fragment, useEffect } from 'react';
 import { MapFind } from '../kit/MapFind';
 import { Btn, Page, SHEET_NO, useAA, type Any } from './ui';
@@ -99,8 +100,8 @@ export function StringMap({ only, hi, caption }: { only?: Set<string> | null; hi
           onClick={print ? undefined : e => { e.stopPropagation(); select(r.id); }} style={print ? undefined : { cursor: 'pointer' }}>
           <rect className="nb" x={p.x} y={p.y} width={NW} height={NH} />
           {fl ? <rect className={'sbar sb-' + fl[1]} x={p.x} y={p.y} width={4} height={NH} /> : null}
-          <text className="nid" x={p.x + 10} y={p.y + 15}>{A.trunc(topLine(r), fl && fl[0] ? Math.floor((176 - fl[0].length * 6.7) / 6.4) : 28)}</text>
-          <text className="nname" x={p.x + 10} y={p.y + 31}>{A.trunc(r.name, 28)}</text>
+          <FitText className="nid" x={p.x + 10} y={p.y + 15} w={NW - 18 - (fl && fl[0] ? fl[0].length * 6.7 + 8 : 0)} text={String(topLine(r))} />
+          <FitText className="nname" x={p.x + 10} y={p.y + 31} w={NW - 18} text={r.name} />
           {fl && fl[0] ? <text className={'nflag f-' + fl[1]} x={p.x + NW - 8} y={p.y + 15} textAnchor="end">{fl[0]}</text> : null}
         </g>;
       })}
@@ -116,7 +117,9 @@ export function StringMap({ only, hi, caption }: { only?: Set<string> | null; hi
 
 export function MapSheet() {
   const { A, st, redraw, openForm, print } = useAA();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- fits once, when the sheet first has a size
   useEffect(() => { if (st.gz == null) redraw(); }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the framework view changes; A and redraw are the same throughout
   useEffect(() => { if (st.mfw && !A.frameworks().includes(st.mfw)) { st.mfw = ''; redraw(); } }, [st.mfw]);
   const zoom = (f: number | null) => { st.gz = f == null ? null : Math.max(0.4, Math.min(1.7, Math.round(zoomOf(A) * f * 100) / 100)); redraw(); };
   const K = A.kpiData();

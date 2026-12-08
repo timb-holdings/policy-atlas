@@ -7,13 +7,14 @@ import { Fld, Modal } from '../app/Forms';
 import { REPORT_CSS } from '../net/report.css';
 import { ATLAS_CSS } from './atlas.css.generated';
 import { MapSheet } from './Map';
+import { ExceptionsSheet, LifecycleSheet } from './Lifecycle';
 import { CoverageSheet, CrosswalkSheet, EvidenceSheet, FindingsSheet, OverviewSheet, OwnersSheet, ReviewsSheet } from './Sheets';
 import { type Any, type Ctx, useAA } from './ui';
 
 export const REPORT_SECTIONS: [string, string, boolean][] = [['map', 'Fig. 1 Obligations to systems', true], ['overview', 'Overview', true], ['coverage', 'Coverage', true], ['crosswalk', 'Framework crosswalk', true],
-  ['evidence', 'Evidence freshness', true], ['reviews', 'Reviews', true], ['findings', 'Findings', true], ['owners', 'Owners', false], ['history', 'Revision history', false]];
+  ['evidence', 'Evidence freshness', true], ['reviews', 'Reviews', true], ['lifecycle', 'Policy lifecycle', true], ['exceptions', 'Exceptions and waivers', true], ['findings', 'Findings', true], ['owners', 'Owners', false], ['history', 'Revision history', false]];
 const EL: Record<string, () => ReactElement> = { map: () => <MapSheet />, overview: () => <OverviewSheet />, coverage: () => <CoverageSheet />, crosswalk: () => <CrosswalkSheet />, evidence: () => <EvidenceSheet />,
-  reviews: () => <ReviewsSheet />, findings: () => <FindingsSheet />, owners: () => <OwnersSheet /> };
+  reviews: () => <ReviewsSheet />, lifecycle: () => <LifecycleSheet />, exceptions: () => <ExceptionsSheet />, findings: () => <FindingsSheet />, owners: () => <OwnersSheet /> };
 
 export async function buildReport(ctx: Ctx, opts: Any) {
   const { A, st } = ctx;
